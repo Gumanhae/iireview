@@ -4,7 +4,7 @@ import type { DemoSeq } from '../engine/demoSequence';
 import { BOTTOM_H, GEAR_W, KEYS_CENTER, LANE_H, LANES, NOTE_H, unitsToPx } from '../engine/geometry';
 import type { AppState } from '../state/useAppState';
 import { LaneCover } from './LaneCover';
-import { Explosion, JudgeText, keybeamStyle, noteStyle, Turntable } from './skins';
+import { Explosion, FullComboEffect, JudgeText, keybeamStyle, noteStyle, Turntable } from './skins';
 
 interface Props {
   state: AppState;
@@ -33,6 +33,7 @@ export function Gear({ state, t, seq, speed, onSelectCategory, setSudden, setLif
   const judgeItem = getItem('judge', sel.judge);
   const ttItem = getItem('turntable', sel.turntable);
   const coverItem = getItem('laneCover', sel.laneCover);
+  const fcItem = getItem('fullCombo', sel.fullCombo);
 
   const suddenPx = state.suddenOn ? unitsToPx(state.sudden) : 0;
   const liftPx = state.liftOn ? unitsToPx(state.lift) : 0;
@@ -166,6 +167,18 @@ export function Gear({ state, t, seq, speed, onSelectCategory, setSudden, setLif
             {showJudge && (
               <div className="judge-text" style={{ left: KEYS_CENTER, top: judgeY - 96 }}>
                 <JudgeText item={judgeItem} t={t} combo={hits.length} />
+              </div>
+            )}
+
+            {/* 풀콤보 (원래 판정선 ~ 레인 상단, LIFT 와 무관하게 고정) */}
+            {t >= seq.fcStart && t <= seq.fcEnd && (
+              <div className="fc-effect" style={{ left: 0, top: 0, width: GEAR_W, height: LANE_H }}>
+                <FullComboEffect
+                  item={fcItem}
+                  p={(t - seq.fcStart) / (seq.fcEnd - seq.fcStart)}
+                  width={GEAR_W}
+                  height={LANE_H}
+                />
               </div>
             )}
           </div>

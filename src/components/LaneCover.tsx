@@ -12,13 +12,13 @@ interface Props {
   onSelect: () => void;
 }
 
-const WHEEL_STEP = 10;
+const WHEEL_STEP = 1;
 const DRAG_THRESHOLD = 3;
 
 /**
  * SUDDEN+(상단) / LIFT(하단) 가림막.
  * 클릭: 레인커버 카테고리 선택 / 드래그·휠: 길이 조절.
- * 노트는 가림막 위에 그려지므로 가려지지 않는다.
+ * 노트는 가림막 뒤로 가려진다.
  */
 export function LaneCover({ kind, units, item, hotspot, onChange, onSelect }: Props) {
   const ref = useRef<HTMLDivElement>(null);

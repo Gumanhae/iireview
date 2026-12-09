@@ -164,7 +164,7 @@ button {
 
 .note {
   position: absolute;
-  z-index: 3;
+  z-index: 1; /* 키빔 위, 가림막(2) 아래 */
   pointer-events: none;
 }
 
@@ -316,8 +316,8 @@ button {
 /* ---------------- 풀콤보 ---------------- */
 .fc-box {
   position: relative;
-  width: 240px;
-  height: 130px;
+  width: 180px;
+  height: 70px;
   margin-top: 46px;
   display: flex;
   align-items: center;
@@ -328,9 +328,15 @@ button {
   overflow: hidden;
 }
 
-.fc-idle {
-  color: #4a4f63;
-  font-size: 12px;
+/* 기어 안 판정선 ~ 레인 상단을 덮는 풀콤보 이펙트 */
+.fc-effect {
+  position: absolute;
+  z-index: 9;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
 }
 
 /* ---------------- 우측 패널 ---------------- */

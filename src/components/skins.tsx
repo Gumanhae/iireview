@@ -252,6 +252,55 @@ export function JudgeText({
 }
 
 /* ---------- 풀콤보 ---------- */
+/** 기어 안(판정선 ~ 레인 상단)을 가득 채우는 풀콤보 이펙트 */
+export function FullComboEffect({
+  item,
+  p,
+  width,
+  height,
+}: {
+  item: CustomizeItem;
+  p: number;
+  width: number;
+  height: number;
+}) {
+  const appear = Math.min(1, p / 0.12);
+  const fade = p > 0.85 ? 1 - (p - 0.85) / 0.15 : 1;
+  const opacity = appear * fade;
+  const im = imageBg(item, '100% 100%');
+  if (im) {
+    return <div style={{ width, height, ...im, opacity }} />;
+  }
+  const [, c1] = item.colors;
+  const glow =
+    item.variant === 'rainbow'
+      ? 'linear-gradient(to top, rgba(255,80,80,.55), rgba(255,220,80,.35) 25%, rgba(80,255,120,.25) 50%, rgba(80,160,255,.15) 75%, transparent)'
+      : `linear-gradient(to top, ${c1}aa 0%, ${c1}44 35%, ${c1}11 75%, transparent 100%)`;
+  return (
+    <div
+      style={{
+        width,
+        height,
+        position: 'relative',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+      }}
+    >
+      <div
+        style={{
+          position: 'absolute',
+          inset: 0,
+          background: glow,
+          opacity: opacity * (0.75 + 0.25 * Math.sin(p * Math.PI * 8)),
+          filter: item.variant === 'rainbow' ? `hue-rotate(${p * 360}deg)` : undefined,
+        }}
+      />
+      <FullComboText item={item} p={p} fontSize={Math.round(width / 8)} />
+    </div>
+  );
+}
+
 export function FullComboText({ item, p, fontSize = 34 }: { item: CustomizeItem; p: number; fontSize?: number }) {
   const [c0, c1] = item.colors;
   // 등장(0~0.12) → 유지 → 퇴장(0.85~1)

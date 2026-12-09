@@ -42,7 +42,7 @@ export default function App() {
             toggleSudden={toggleSudden}
             toggleLift={toggleLift}
           />
-          <FullComboBox state={state} t={t} seq={seq} onSelectCategory={selectCategory} />
+          <FullComboBox state={state} onSelectCategory={selectCategory} />
         </div>
         <div className="right">
           <CustomizePanel
